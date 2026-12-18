@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102a43" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Vital" />
+    <title>Vital — Health Dashboard</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL HEALTH DASHBOARD</p>
+          <h1>Vital</h1>
+        </div>
+        <button class="icon-button" id="installButton" type="button" hidden aria-label="Install Vital">＋</button>
+      </header>
+
+      <main>
+        <section class="view active" id="todayView">
+          <div class="date-row">
+            <div>
+              <p class="eyebrow">DAILY CHECK-IN</p>
+              <h2 id="friendlyDate">Today</h2>
+            </div>
+            <input id="entryDate" type="date" aria-label="Entry date" />
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card accent-blue">
+              <span>Weight</span>
+              <strong id="weightMetric">—</strong>
+              <small id="weightDelta">Daily check-in</small>
+            </article>
+            <article class="metric-card accent-green">
+              <span>Steps</span>
+              <strong id="stepsMetric">—</strong>
+              <small id="stepsGoal">Goal not set</small>
+            </article>
+            <article class="metric-card accent-orange">
+              <span>Training</span>
+              <strong id="trainingMetric">0 min</strong>
+              <small id="trainingCount">No activities yet</small>
+            </article>
+            <article class="metric-card accent-purple">
+              <span>Nutrition</span>
+              <strong id="caloriesMetric">—</strong>
+              <small id="proteinMetric">Add meals below</small>
+            </article>
+            <article class="metric-card accent-teal">
+              <span>Sleep</span>
+              <strong id="sleepMetric">—</strong>
+              <small>Prior night</small>
+            </article>
+            <article class="metric-card accent-pink">
+              <span>Mental state</span>
+              <strong id="mentalMetric">—</strong>
+              <small>Daily check-in</small>
+            </article>
+          </div>
+
+          <form id="dailyForm" class="card form-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">BODY & MOVEMENT</p>
+                <h3>Quick check-in</h3>
+              </div>
+              <span class="saved-pill" id="savedPill">Local only</span>
+            </div>
+            <div class="field-grid">
+              <label>Weight <span id="weightUnitLabel">(lb)</span><input id="weightInput" type="number" min="0" step="0.1" inputmode="decimal" placeholder="180.0" /></label>
+              <label>Steps<input id="stepsInput" type="number" min="0" step="1" inputmode="numeric" placeholder="8000" /></label>
+              <label>Running index <span class="help-dot" title="Optional. Polar's Running Index requires compatible heart-rate and pace data.">?</span><input id="runningIndexInput" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Optional" /></label>
+              <label>Sleep <span>(hours)</span><input id="sleepInput" type="number" min="0" max="24" step="0.1" inputmode="decimal" placeholder="7.5" /></label>
+              <label>Mental state<select id="mentalStateInput"><option value="">Select one</option><option value="energized">Energized</option><option value="calm">Calm</option><option value="content">Content</option><option value="neutral">Neutral</option><option value="stressed">Stressed</option><option value="anxious">Anxious</option><option value="sad">Sad</option><option value="angry">Angry</option><option value="overwhelmed">Overwhelmed</option></select></label>
+            </div>
+            <label>Notes<textarea id="notesInput" rows="2" placeholder="Energy, mood, soreness, wins, or anything worth remembering…"></textarea></label>
+            <button class="primary-button" type="submit">Save check-in</button>
+          </form>
+
+          <section class="card">
+            <div class="section-heading">
+              <div><p class="eyebrow">ACTIVITY</p><h3>Workout & activities</h3></div>
+              <span class="muted">Manual for now</span>
+            </div>
+            <form id="activityForm" class="inline-form">
+              <input id="activityName" required placeholder="e.g. Strength, walk, yoga" />
+              <input id="activityDuration" type="number" min="0" step="1" inputmode="numeric" required placeholder="Minutes" aria-label="Duration in minutes" />
+              <input id="activityDistance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Miles" aria-label="Distance in miles" />
+              <button class="secondary-button" type="submit">Add</button>
+            </form>
+            <div class="item-list" id="activityList"><p class="empty-state">No activities logged yet.</p></div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <div><p class="eyebrow">NUTRITION</p><h3>Meals & diet</h3></div>
+              <span class="muted">Stored on this device</span>
+            </div>
+            <form id="mealForm" class="meal-form">
+              <input id="mealName" required placeholder="Meal or food" />
+              <div class="macro-grid">
+                <input id="mealCalories" type="number" min="0" step="1" inputmode="numeric" placeholder="Calories" aria-label="Calories" />
+                <input id="mealProtein" type="number" min="0" step="1" inputmode="decimal" placeholder="Protein g" aria-label="Protein grams" />
+                <input id="mealCarbs" type="number" min="0" step="1" inputmode="decimal" placeholder="Carbs g" aria-label="Carbohydrates grams" />
+                <input id="mealFat" type="number" min="0" step="1" inputmode="decimal" placeholder="Fat g" aria-label="Fat grams" />
+              </div>
+              <button class="secondary-button" type="submit">Add meal</button>
+            </form>
+            <div class="item-list" id="mealList"><p class="empty-state">No meals logged yet.</p></div>
+          </section>
+        </section>
+
+        <section class="view" id="historyView">
+          <div class="date-row"><div><p class="eyebrow">PATTERNS OVER TIME</p><h2>History</h2></div><span class="muted">Last 30 days</span></div>
+          <section class="card chart-card">
+            <div class="section-heading"><div><p class="eyebrow">LAST 30 DAYS</p><h3>Health trends</h3></div><span id="averageSteps" class="muted">—</span></div>
+            <div class="trend-grid">
+              <div class="trend-panel"><h4>Weight</h4><canvas id="weightChart" height="180" aria-label="Weight chart"></canvas><p class="chart-empty">No weight logged yet.</p></div>
+              <div class="trend-panel"><h4>Sleep</h4><canvas id="sleepChart" height="180" aria-label="Sleep chart"></canvas><p class="chart-empty">No sleep logged yet.</p></div>
+              <div class="trend-panel"><h4>Steps</h4><canvas id="stepsChart" height="180" aria-label="Steps chart"></canvas><p class="chart-empty">No steps logged yet.</p></div>
+              <div class="trend-panel"><h4>Mental state</h4><canvas id="mentalChart" height="180" aria-label="Mental state chart"></canvas><p class="chart-empty">No mental states logged yet.</p></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="section-heading"><div><p class="eyebrow">LOG</p><h3>Recent days</h3></div><span id="loggedDays" class="muted">0 days</span></div>
+            <div id="historyList" class="history-list"><p class="empty-state">Nothing logged yet.</p></div>
+          </section>
+        </section>
+
+        <section class="view" id="settingsView">
+          <div class="date-row"><div><p class="eyebrow">YOUR DASHBOARD</p><h2>Settings</h2></div></div>
+          <section class="card">
+            <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h3>Goals & units</h3></div></div>
+            <div class="field-grid">
+              <label>Weight unit<select id="weightUnitSelect"><option value="lb">lb</option><option value="kg">kg</option></select></label>
+              <label>Daily step goal<input id="stepGoalInput" type="number" min="0" step="100" inputmode="numeric" /></label>
+              <label>Calorie goal<input id="calorieGoalInput" type="number" min="0" step="50" inputmode="numeric" placeholder="Optional" /></label>
+            </div>
+            <button class="primary-button" id="saveSettingsButton" type="button">Save settings</button>
+          </section>
+          <section class="card">
+            <div class="section-heading"><div><p class="eyebrow">YOUR DATA</p><h3>Backup & privacy</h3></div></div>
+            <p class="body-copy">Vital uses your browser’s local storage. There is no account, server, subscription, or data sharing. Export a backup before changing phones.</p>
+            <div class="button-row"><button class="secondary-button" id="exportButton" type="button">Export backup</button><label class="secondary-button file-button">Import backup<input id="importInput" type="file" accept="application/json" /></label></div>
+            <button class="danger-button" id="clearButton" type="button">Delete all local data</button>
+          </section>
+          <section class="card info-card">
+            <p class="eyebrow">CURRENT LIMITATION</p>
+            <h3>Health data is entered manually</h3>
+            <p class="body-copy">Apple Health keeps steps and activity private behind iPhone permissions, so a browser app cannot read it directly. Use the Health app to check your total, then enter it here. A compatible watch or heart-rate sensor would be needed for an automatic Running Index.</p>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-button active" data-view="todayView" type="button"><span>＋</span>Today</button>
+        <button class="nav-button" data-view="historyView" type="button"><span>▥</span>History</button>
+        <button class="nav-button" data-view="settingsView" type="button"><span>⚙</span>Settings</button>
+      </nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Vital Health Dashboard",
+  "short_name": "Vital",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#102a43",
+  "description": "A private, free daily health and fitness dashboard."
+}
