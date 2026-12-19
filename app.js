@@ -93,5 +93,5 @@ window.addEventListener("resize", () => { if ($("historyView").classList.contain
 window.addEventListener("online", () => { if (session) syncFromCloud(); });
 window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); deferredInstallPrompt = event; $("installButton").hidden = false; });
 $("installButton").addEventListener("click", async () => { if (!deferredInstallPrompt) { showToast("In Safari: Share → Add to Home Screen"); return; } deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; $("installButton").hidden = true; });
-if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=5").catch(() => {}));
 render(); initializeAuth();
