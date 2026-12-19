@@ -19,6 +19,8 @@ button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 .app-shell { max-width: 720px; min-height: 100vh; margin: 0 auto; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .topbar { display: flex; align-items: center; justify-content: space-between; padding: calc(22px + env(safe-area-inset-top)) 20px 18px; background: var(--navy); color: white; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.sync-status { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 999px; background: rgba(255,255,255,.14); color: #d9ecff; font-size: 11px; font-weight: 750; white-space: nowrap; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 30px; letter-spacing: -0.03em; }
 h2 { font-size: 28px; letter-spacing: -0.03em; }
@@ -56,6 +58,14 @@ textarea { resize: vertical; min-height: 58px; }
 .primary-button { width: 100%; margin-top: 14px; background: var(--navy); color: white; }
 .secondary-button { background: #e8f0f8; color: var(--navy); white-space: nowrap; }
 .danger-button { margin-top: 14px; background: #fff0f0; color: #b42318; }
+.compact-danger { margin-top: 0; }
+.text-button { margin-top: 10px; border: 0; padding: 0; background: transparent; color: var(--blue); font-size: 13px; font-weight: 700; }
+.auth-form { display: grid; gap: 8px; margin-top: 14px; }
+.auth-form input { margin-top: 0; }
+.auth-form .primary-button { margin-top: 4px; }
+.auth-message { min-height: 18px; margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.auth-message.error { color: #b42318; }
+.auth-card { background: #f4f8fc; border-color: #cfe3f5; }
 .icon-button { width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: white; font-size: 24px; }
 .inline-form { display: grid; grid-template-columns: 1.6fr .8fr .8fr auto; gap: 8px; margin-bottom: 12px; }
 .meal-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 12px; }
